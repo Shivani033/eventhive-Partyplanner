@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wishlist | EventHive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-['Poppins']">
+  <!-- Header -->
+  <header class="bg-[#ee643e] text-white p-5 flex justify-between items-center">
+    <div class="text-2xl font-bold">EventHive</div>
+    <nav class="flex gap-6 text-lg">
+      <a href="index.html" class="hover:underline">Home</a>
+      <a href="cart.html" class="hover:underline">Cart (<span id="cartCount">0</span>)</a>
+      <a href="wishlist.html" class="hover:underline">Wishlist (<span id="wishlistCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <!-- Wishlist Section -->
+  <section class="p-10">
+    <h1 class="text-3xl font-bold mb-6">Your Wishlist</h1>
+    <div id="wishlistItems" class="space-y-4"></div>
+    <button onclick="clearWishlist()" class="mt-6 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Clear Wishlist</button>
+  </section>
+
+  <!-- Scripts -->
+  <script>
+    async function loadWishlist() {
+      const res = await fetch("http://localhost:5000/api/wishlist");
+      const items = await res.json();
+      const container = document.getElementById("wishlistItems");
+      container.innerHTML = "";
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "bg-white shadow p-4 rounded flex justify-between items-center";
+        div.innerHTML = `
+          <div class="flex items-center gap-4">
+            <img src="${item.image || 'default.jpg'}" class="w-16 h-16 object-cover rounded" />
+            <span class="text-lg font-semibold text-gray-800">${item.item}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="moveToCart('${item._id}')" class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Move to Cart</button>
+            <button onclick="removeWishlist('${item._id}')" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Remove</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      updateCounts();
+    }
+
+    async function removeWishlist(id) {
+      await fetch("http://localhost:5000/api/wishlist/" + id, { method: "DELETE" });
+      loadWishlist();
+    }
+
+    async function moveToCart(id) {
+      await fetch("http://localhost:5000/api/wishlist/move/" + id, { method: "POST" });
+      loadWishlist();
+    }
+
+    async function clearWishlist() {
+      await fetch("http://localhost:5000/api/wishlist", { method: "DELETE" });
+      loadWishlist();
+    }
+
+    async function updateCounts() {
+      const cartRes = await fetch("http://localhost:5000/api/cart");
+      const cartItems = await cartRes.json();
+      document.getElementById("cartCount").innerText = cartItems.length;
+
+      const wishRes = await fetch("http://localhost:5000/api/wishlist");
+      const wishItems = await wishRes.json();
+      document.getElementById("wishlistCount").innerText = wishItems.length;
+    }
+
+    loadWishlist();
+  </script>
+</body>
+</html>

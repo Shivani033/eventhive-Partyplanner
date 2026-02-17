@@ -1,0 +1,30 @@
+<!-- ai-panel.html -->
+<!-- AI Panel: starts hidden/off-screen via inline transform -->
+<div id="aiPanel" class="fixed top-0 right-0 w-full max-w-3xl h-full bg-white shadow-2xl slide-out transition-transform duration-300 z-40 p-10 overflow-y-auto" style="transform: translateX(100%);">
+  <div class="flex justify-between items-center mb-6">
+    <h3 class="text-3xl font-bold text-gray-800">🎨 AI Template Builder</h3>
+    <button onclick="closeAI()" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+  </div>
+  <p class="text-gray-600 mb-6 text-lg">Describe your dream event theme and let our AI create a custom template and image for you.</p>
+
+  <!-- Chat Area -->
+  <div id="chatArea" class="space-y-6 mb-6"></div>
+
+  <!-- Input Area -->
+  <div class="flex gap-4">
+    <input id="themeInput" type="text" placeholder="e.g. Neon jungle party, Wedding garden, Baby shower" class="flex-1 border border-gray-300 px-5 py-4 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-300 text-lg">
+    <button onclick="generateTemplate()" class="bg-[#ee643e] text-white px-6 py-4 rounded-lg hover:bg-orange-600 text-lg font-semibold">Generate</button>
+  </div>
+</div>
+
+<!-- Overlay used to close the panel on click -->
+<div id="aiOverlay" class="fixed inset-0 bg-black bg-opacity-30 hidden z-30"></div>
+
+
+<!-- const imageActions = document.createElement("div");
+imageActions.className = "flex gap-4 mt-2";
+imageActions.innerHTML = `
+  <button onclick="addToCart('${encodeURIComponent(userText)}')" class="bg-[#ee643e] text-white px-4 py-2 rounded hover:bg-orange-600 text-sm font-semibold">🛒 Add to Cart</button>
+  <button onclick="addToWishlist('${encodeURIComponent(userText)}')" class="text-[#ee643e] text-xl hover:text-orange-600">❤️</button>
+  <button onclick="alert('Previewing...')" class="bg-white text-[#ee643e] px-4 py-2 rounded shadow hover:bg-orange-100 text-sm font-semibold">👁 Preview</button>
+`; -->

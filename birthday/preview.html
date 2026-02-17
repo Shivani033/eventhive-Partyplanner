@@ -1,0 +1,23 @@
+<!-- preview.html -->
+<div id="previewModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+  <div class="absolute inset-0 flex items-center justify-center p-6">
+    <div class="bg-white rounded-xl shadow-xl max-w-5xl w-full p-6 relative">
+      <button onclick="closePreview()" class="absolute top-3 right-3 text-2xl text-gray-500 hover:text-gray-700">&times;</button>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <!-- Thumbnails -->
+        <div class="md:col-span-1 flex md:flex-col gap-3" id="previewThumbs"></div>
+        <!-- Main preview -->
+        <div class="md:col-span-3">
+          <img id="mainPreview" src="" class="w-full h-[400px] object-cover rounded-lg shadow" />
+          <div class="flex justify-between mt-4">
+            <button onclick="prevImage()" class="bg-gray-100 text-gray-800 px-4 py-2 rounded hover:bg-gray-200">⬅ Prev</button>
+            <button onclick="nextImage()" class="bg-gray-100 text-gray-800 px-4 py-2 rounded hover:bg-gray-200">Next ➡</button>
+          </div>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 mt-4">Use arrow keys to navigate.</p>
+    </div>
+  </div>
+</div>
+
+

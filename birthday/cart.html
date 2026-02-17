@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart | EventHive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-['Poppins']">
+  <header class="bg-[#ee643e] text-white p-5 flex justify-between items-center">
+    <div class="text-2xl font-bold">EventHive</div>
+    <nav class="flex gap-6 text-lg">
+      <a href="cart.html" class="hover:underline">Cart (<span id="cartCount">0</span>)</a>
+      <a href="wishlist.html" class="hover:underline">Wishlist (<span id="wishlistCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <section class="p-10">
+    <h1 class="text-3xl font-bold mb-6">Your Cart</h1>
+    <div id="cartItems" class="space-y-4"></div>
+    <button onclick="clearCart()" class="mt-6 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Clear Cart</button>
+  </section>
+
+  <script>
+    async function loadCart() {
+      const res = await fetch("http://localhost:5000/api/cart");
+      const items = await res.json();
+      const container = document.getElementById("cartItems");
+      container.innerHTML = "";
+      // items.forEach(item => {
+      //   const div = document.createElement("div");
+      //   div.className = "bg-white shadow p-4 rounded flex justify-between items-center";
+      //   div.innerHTML = `
+      //     <div class="flex items-center gap-4">
+      //       <img src="${item.image || 'default.jpg'}" class="w-16 h-16 object-cover rounded" />
+      //       <span class="text-lg font-semibold text-gray-800">${item.item}</span>
+      //     </div>
+      //     <button onclick="removeCart('${item._id}')" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Remove</button>
+      //   `;
+      //   container.appendChild(div);
+      // });
+      items.forEach(item => {
+  const div = document.createElement("div");
+  div.className = "bg-white shadow p-4 rounded flex justify-between items-center";
+  div.innerHTML = `
+    <div class="flex items-center gap-4">
+      <img src="${item.image || 'default.jpg'}" class="w-16 h-16 object-cover rounded" />
+      <span class="text-lg font-semibold text-gray-800">${item.item}</span>
+      <span class="text-gray-600">Qty: ${item.quantity}</span>
+    </div>
+    <button onclick="removeCart('${item._id}')" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Remove</button>
+  `;
+  container.appendChild(div);
+});
+
+      updateCounts();
+    }
+
+    async function removeCart(id) {
+      await fetch("http://localhost:5000/api/cart/" + id, { method: "DELETE" });
+      loadCart();
+    }
+
+    async function clearCart() {
+      await fetch("http://localhost:5000/api/cart", { method: "DELETE" });
+      loadCart();
+    }
+
+    async function updateCounts() {
+      const cartRes = await fetch("http://localhost:5000/api/cart");
+      const cartItems = await cartRes.json();
+      document.getElementById("cartCount").innerText = cartItems.length;
+
+      const wishRes = await fetch("http://localhost:5000/api/wishlist");
+      const wishItems = await wishRes.json();
+      document.getElementById("wishlistCount").innerText = wishItems.length;
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>
